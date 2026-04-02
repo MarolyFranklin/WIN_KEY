@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>WinKey | Ofertas de Élite</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+
+    <!-- FontAwesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Estilos específicos para la página de promos */
+        .promo-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('../assets/img/banner.png');
+            background-size: cover;
+            background-position: center;
+            height: 40vh !important;
+            border-bottom: 2px solid var(--morado);
+            box-shadow: 0 0 30px rgba(192, 1, 255, 0.3);
+            justify-content: flex-start !important;
+            padding-left: 5%;
+            text-align: left !important;
+        }
+
+        .promo-hero h2 {
+            color: white !important;
+            background: none !important;
+            -webkit-text-fill-color: white !important;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            font-size: 3.5rem !important;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff0055, #ff00ea);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
+            z-index: 10;
+            text-transform: uppercase;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+            margin-right: 10px;
+            display: block;
+        }
+
+        .price-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .product-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .product-card:hover {
+            border-color: var(--morado);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(192, 1, 255, 0.2);
+        }
+
+        /* Ocultar filtros para esta vista simplificada */
+        .catalog-container {
+            grid-template-columns: 1fr !important;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .filters-sidebar {
+            display: none;
+        }
+        
+        #promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Nav (Global) -->
+    <header id="main-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="../inicio/index.html">
+                    <img src="../assets/img/logo.png" alt="WinKey Logo" class="logo">
+                </a>
+                <h1 class="titulo">WinKey</h1>
+            </div>
+
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="catalogo.html">Productos</a></li>
+                    <li class="has-megamenu">
+                        <a href="#">Categorías <i class="fas fa-chevron-down"></i></a>
+                        <div class="megamenu glass">
+                            <div class="megamenu-grid">
+                                <a href="catalogo.html?cat=mobiliario" class="megamenu-item"><span>MOBILIARIO</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=organizadores" class="megamenu-item"><span>ORGANIZADORES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=mouse" class="megamenu-item"><span>RATONES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=streaming" class="megamenu-item"><span>STREAMING</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=mandos" class="megamenu-item"><span>MANDOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=fuentes" class="megamenu-item"><span>FUENTES DE ALIMENTACIÓN</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=monitor" class="megamenu-item"><span>MONITORES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=cockpits" class="megamenu-item"><span>COCKPITS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=teclado" class="megamenu-item"><span>TECLADOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=audio" class="megamenu-item"><span>AUDIO</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=alfombrillas" class="megamenu-item"><span>ALFOMBRILLAS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=gabinetes" class="megamenu-item"><span>GABINETES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=refrigeracion" class="megamenu-item"><span>REFRIGERACIÓN</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=combos" class="megamenu-item"><span>COMBOS</span> <i class="fas fa-plus"></i></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="has-megamenu">
+                        <a href="#">Marcas <i class="fas fa-chevron-down"></i></a>
+                        <div class="megamenu">
+                            <div class="megamenu-grid">
+                                <a href="catalogo.html?brand=razer" class="megamenu-item"><span>RAZER</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=redragon" class="megamenu-item"><span>REDRAGON</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=logitech" class="megamenu-item"><span>LOGITECH</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=asus" class="megamenu-item"><span>ASUS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=kz" class="megamenu-item"><span>KZ</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=aful" class="megamenu-item"><span>AFUL</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=hifigo" class="megamenu-item"><span>HIFIGO</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=ajazz" class="megamenu-item"><span>AJAZZ</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=attack-shark" class="megamenu-item"><span>ATTACK SHARK</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=steelseries" class="megamenu-item"><span>STEELSERIES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=corsair" class="megamenu-item"><span>CORSAIR</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=vgn" class="megamenu-item"><span>VGN / VXE</span> <i class="fas fa-plus"></i></a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="promo.html" class="active">Promo</a></li>
+                </ul>
+            </nav>
+
+            <div class="search-bar">
+                <input type="text" placeholder="¿Qué buscas?">
+                <button type="button"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="auth-buttons">
+                    <a href="../auth/auth.html" class="btn-signup">Sing Up</a>
+                    <a href="../auth/auth.html" class="btn-login">Login</a>
+                </div>
+                <a href="../carrito/carrito.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="catalog-page">
+        <!-- Hero Promo -->
+        <section class="catalog-hero promo-hero">
+            <div class="hero-text">
+                <h2 class="text-gradient-brand">Ofertas Limitadas</h2>
+                <p>Hardware de alto rendimiento con precios de infarto.</p>
+            </div>
+        </section>
+
+        <!-- Layout de Catálogo -->
+        <div class="catalog-container">
+            <!-- Grid de Productos -->
+            <section class="products-feed">
+                <!-- Barra de Ordenamiento -->
+                <div class="feed-header">
+                    <p><span id="promo-count">0</span> ofertas encontradas</p>
+                </div>
+
+                <!-- Rejilla Dinámica de Promociones -->
+                <div id="promo-grid">
+                    <!-- Los productos se inyectarán vía promo.js -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 class="footer-logo">WinKey</h4>
+                <ul>
+                    <li><a href="../informacion/nosotros.html">Sobre Nosotros</a></li>
+                    <li><a href="../informacion/politicas.html">Políticas de Devolución</a></li>
+                    <li><a href="../informacion/faq.html">Contacto</a></li>
+                    <li><a href="../informacion/ayuda.html">Preguntas frecuentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div class="payment-methods">
+                    <img src="../assets/img/pagos.png" alt="Métodos de pago">
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Contactanos</h4>
+                <p>Email: Derek_quevedosa@fet.edu.co</p>
+                <div class="social-links">
+                    <a href="#"><img src="../assets/img/facebook.png" alt="FB"></a>
+                    <a href="#"><img src="../assets/img/ig.png" alt="IG"></a>
+                    <a href="#"><img src="../assets/img/tikok.png" alt="TK"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026, <span class="text-gradient-brand">WinKey.com</span>. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/productsData.js"></script>
+    <script src="promo.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,159 @@
+/* === VARIABLES GLOBALES WINKEY === */
+:root {
+    /* Colores Principales */
+    --bg-dark: #050505;        /* Fondo negro profundo */
+    --bg-header: #0f0c29;      /* Fondo azul oscuro del header original */
+    --bg-card: rgba(255, 255, 255, 0.05); /* Efecto Glassmorphism */
+    
+    /* Colores Neón */
+    --cian: #00EEFF;           
+    --morado: #C001FF;         
+    --brand-purple: #8600FB;   /* Nuevo Púrpura de marca */
+    --brand-green: #0DFF00;    /* Nuevo Verde de marca */
+    --cian-glow: rgba(0, 238, 255, 0.3);
+    --morado-glow: rgba(192, 1, 255, 0.3);
+
+    /* Textos */
+    --text-white: #ffffff;
+    --text-gray: #b0b0b0;
+    
+    /* Fuentes */
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- Global Dark Mode Fix for Selectors --- */
+select {
+    color-scheme: dark;
+}
+
+option {
+    background-color: #050505; /* Fondo oscuro para opciones */
+    color: white;              /* Texto blanco para opciones */
+}
+
+/* --- Header Global Fix --- */
+header {
+    z-index: 1100 !important; /* Siempre por encima del megamenu */
+}
+
+header .header-container {
+    position: relative;
+    height: 100%; /* Asegura que el megamenu se posicione al final del header */
+}
+
+/* --- Mega Menú Categorías --- */
+.has-megamenu {
+    position: static !important; 
+}
+
+.megamenu {
+    position: absolute;
+    top: 100%; /* Justo al borde inferior del header */
+    left: 0;
+    width: 100%;
+    background: #000000 !important; /* Negro absoluto y sólido (Cero transparencia) */
+    backdrop-filter: none !important; /* Elimina cualquier efecto de desenfoque previo */
+    border-bottom: 2px solid var(--cian);
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Línea de separación sutil */
+    padding: 30px 5%;
+    z-index: 1000; 
+    
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(0); /* Animación estática para evitar saltos sobre el header */
+    transition: all 0.3s ease-in-out;
+    
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+}
+
+/* El "Puente" para que no se cierre al bajar el mouse */
+.megamenu::before {
+    content: '';
+    position: absolute;
+    top: -50px; /* Cubre el espacio del header para persistencia */
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: transparent;
+}
+
+.has-megamenu:hover .megamenu,
+.megamenu.active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.megamenu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.megamenu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+.megamenu-item span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-gray);
+    text-transform: uppercase;
+}
+
+.megamenu-item i {
+    font-size: 0.8rem;
+    color: var(--text-gray);
+    opacity: 0.5;
+    transition: all 0.3s;
+}
+
+.megamenu-item:hover {
+    background: rgba(0, 238, 255, 0.05);
+    border-color: rgba(0, 238, 255, 0.3);
+    padding-left: 20px;
+}
+
+.megamenu-item:hover span {
+    color: var(--cian);
+}
+
+.megamenu-item:hover i {
+    color: var(--cian);
+    opacity: 1;
+    transform: rotate(90deg);
+}
