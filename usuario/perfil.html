@@ -10,9 +10,16 @@
     <link rel="stylesheet" href="../assets/css/responsive.css">
     <!-- FontAwesome 6.5.1 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="../assets/img/logo.png" type="image/png">
 </head>
 
 <body>
+    <!-- Preloader Apple Style -->
+    <div id="winkey-preloader">
+        <img src="../assets/img/logo.png" alt="WinKey Logo" class="loader-logo">
+        <div class="loader-spinner"></div>
+    </div>
+
 
     <header id="main-header">
         <div class="header-container">
@@ -29,20 +36,16 @@
                         <a href="#">Categorías <i class="fas fa-chevron-down"></i></a>
                         <div class="megamenu glass">
                             <div class="megamenu-grid">
-                                <a href="../productos/catalogo.html?cat=mobiliario" class="megamenu-item"><span>MOBILIARIO</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?cat=organizadores" class="megamenu-item"><span>ORGANIZADORES</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?cat=mouse" class="megamenu-item"><span>RATONES</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?cat=streaming" class="megamenu-item"><span>STREAMING</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?cat=mandos" class="megamenu-item"><span>MANDOS</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?cat=fuentes" class="megamenu-item"><span>FUENTES DE ALIMENTACIÓN</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?cat=monitor" class="megamenu-item"><span>MONITORES</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?cat=cockpits" class="megamenu-item"><span>COCKPITS</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?cat=teclado" class="megamenu-item"><span>TECLADOS</span> <i class="fas fa-plus"></i></a>
                                 <a href="../productos/catalogo.html?cat=audio" class="megamenu-item"><span>AUDIO</span> <i class="fas fa-plus"></i></a>
                                 <a href="../productos/catalogo.html?cat=alfombrillas" class="megamenu-item"><span>ALFOMBRILLAS</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?cat=fuentes" class="megamenu-item"><span>FUENTES DE ALIMENTACIÓN</span> <i class="fas fa-plus"></i></a>
                                 <a href="../productos/catalogo.html?cat=gabinetes" class="megamenu-item"><span>GABINETES</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?cat=mandos" class="megamenu-item"><span>MANDOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?cat=monitor" class="megamenu-item"><span>MONITORES</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?cat=mouse" class="megamenu-item"><span>RATONES</span> <i class="fas fa-plus"></i></a>
                                 <a href="../productos/catalogo.html?cat=refrigeracion" class="megamenu-item"><span>REFRIGERACIÓN</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?cat=combos" class="megamenu-item"><span>COMBOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?cat=streaming" class="megamenu-item"><span>STREAMING</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?cat=teclado" class="megamenu-item"><span>TECLADOS</span> <i class="fas fa-plus"></i></a>
                             </div>
                         </div>
                     </li>
@@ -50,18 +53,25 @@
                         <a href="#">Marcas <i class="fas fa-chevron-down"></i></a>
                         <div class="megamenu">
                             <div class="megamenu-grid">
-                                <a href="../productos/catalogo.html?brand=razer" class="megamenu-item"><span>RAZER</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?brand=redragon" class="megamenu-item"><span>REDRAGON</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?brand=logitech" class="megamenu-item"><span>LOGITECH</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?brand=asus" class="megamenu-item"><span>ASUS</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?brand=kz" class="megamenu-item"><span>KZ</span> <i class="fas fa-plus"></i></a>
                                 <a href="../productos/catalogo.html?brand=aful" class="megamenu-item"><span>AFUL</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?brand=hifigo" class="megamenu-item"><span>HIFIGO</span> <i class="fas fa-plus"></i></a>
                                 <a href="../productos/catalogo.html?brand=ajazz" class="megamenu-item"><span>AJAZZ</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?brand=attack-shark" class="megamenu-item"><span>ATTACK SHARK</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?brand=steelseries" class="megamenu-item"><span>STEELSERIES</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?brand=corsair" class="megamenu-item"><span>CORSAIR</span> <i class="fas fa-plus"></i></a>
-                                <a href="../productos/catalogo.html?brand=vgn" class="megamenu-item"><span>VGN / VXE</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=asus" class="megamenu-item"><span>ASUS</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=bloody" class="megamenu-item"><span>BLOODY</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=cooler-master" class="megamenu-item"><span>COOLER MASTER</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=deepcool" class="megamenu-item"><span>DEEPCOOL</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=elgato" class="megamenu-item"><span>ELGATO</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=glorious" class="megamenu-item"><span>GLORIOUS</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=hyperx" class="megamenu-item"><span>HYPERX</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=keychron" class="megamenu-item"><span>KEYCHRON</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=kz" class="megamenu-item"><span>KZ</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=lg" class="megamenu-item"><span>LG</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=logitech" class="megamenu-item"><span>LOGITECH</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=microsoft" class="megamenu-item"><span>MICROSOFT</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=razer" class="megamenu-item"><span>RAZER</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=samsung" class="megamenu-item"><span>SAMSUNG</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=seasonic" class="megamenu-item"><span>SEASONIC</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=vgn" class="megamenu-item"><span>VGN</span> <i class="fas fa-plus"></i></a>
+                                <a href="../productos/catalogo.html?brand=zowie" class="megamenu-item"><span>ZOWIE</span> <i class="fas fa-plus"></i></a>
                             </div>
                         </div>
                     </li>
@@ -76,7 +86,7 @@
             <div class="user-actions">
                 <!-- Estado: No autenticado (el JS lo cambiará si hay sesión) -->
                 <div class="auth-buttons">
-                    <a href="../auth/auth.html" class="btn-signup">Sing Up</a>
+                    <a href="../auth/auth.html#register" class="btn-signup">Sing Up</a>
                     <a href="../auth/auth.html" class="btn-login">Login</a>
                 </div>
                 <!-- Carrito -->
@@ -92,8 +102,9 @@
         <aside class="profile-sidebar">
             <div class="sidebar-user-info">
                 <div class="avatar-wrapper">
-                    <img src="../assets/img/perfil.jpg" alt="Foto de perfil">
-                    <div class="avatar-overlay">
+                    <img id="sidebarAvatarImg" src="../assets/img/perfil.jpg" alt="Foto de perfil">
+                    <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+                    <div class="avatar-overlay" id="avatarCameraBtn" role="button" tabindex="0" title="Cambiar foto de perfil" aria-label="Cambiar foto de perfil">
                         <i class="fas fa-camera"></i>
                     </div>
                 </div>
@@ -145,7 +156,7 @@
                     <div class="form-group">
                         <label for="nombre">Nombre</label>
                         <div class="input-wrapper">
-                            <input type="text" id="nombre" value="Derek Quevedo" placeholder="Tu nombre completo">
+                            <input type="text" id="nombre" value="" placeholder="Tu nombre completo" autocomplete="name">
                         </div>
                     </div>
 
@@ -156,7 +167,7 @@
                                 <span>+57</span>
                                 <i class="fas fa-chevron-down"></i>
                             </div>
-                            <input type="tel" id="telefono" value="1234567890" placeholder="Tu número">
+                            <input type="tel" id="telefono" value="" placeholder="Tu número" autocomplete="tel">
                         </div>
                     </div>
 
@@ -164,7 +175,7 @@
                     <div class="form-group">
                         <label for="email">Direccion de correo</label>
                         <div class="input-wrapper">
-                            <input type="email" id="email" value="derek@fet.edu.com" placeholder="Tu correo">
+                            <input type="email" id="email" value="" placeholder="Tu correo" autocomplete="email">
                         </div>
                     </div>
 
@@ -172,7 +183,7 @@
                         <label for="genero">Genero</label>
                         <div class="select-wrapper">
                             <select id="genero">
-                                <option value="masculino" selected>Masculino</option>
+                                <option value="masculino">Masculino</option>
                                 <option value="femenino">Femenino</option>
                                 <option value="otro">Otro</option>
                                 <option value="prefiero-no-decirlo">Prefiero no decirlo</option>
@@ -184,7 +195,7 @@
 
                 <div class="password-action">
                     <span>Cambiar contraseña</span>
-                    <button type="button" class="btn-modifier">Modificar contraseña</button>
+                    <button type="button" class="btn-modifier" id="btnOpenPasswordModal">Modificar contraseña</button>
                 </div>
 
                 <div class="form-actions">
@@ -194,6 +205,33 @@
             </form>
         </section>
     </main>
+
+    <!-- Modal cambiar contraseña -->
+    <div id="passwordModal" class="password-modal hidden" aria-hidden="true">
+        <div class="password-modal-backdrop" id="passwordModalBackdrop"></div>
+        <div class="password-modal-card" role="dialog" aria-labelledby="passwordModalTitle">
+            <button type="button" class="password-modal-close" id="passwordModalClose" aria-label="Cerrar">&times;</button>
+            <h2 id="passwordModalTitle" class="password-modal-title">Cambiar contraseña</h2>
+            <div class="password-modal-fields">
+                <label for="pwCurrent">Contraseña actual</label>
+                <div class="input-wrapper">
+                    <input type="password" id="pwCurrent" autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <label for="pwNew">Nueva contraseña</label>
+                <div class="input-wrapper">
+                    <input type="password" id="pwNew" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+                </div>
+                <label for="pwConfirm">Confirmar nueva contraseña</label>
+                <div class="input-wrapper">
+                    <input type="password" id="pwConfirm" autocomplete="new-password" placeholder="Repite la nueva contraseña">
+                </div>
+            </div>
+            <div class="password-modal-actions">
+                <button type="button" class="btn-cancel" id="passwordModalCancel">Cancelar</button>
+                <button type="button" class="btn-save" id="passwordModalSubmit">Actualizar contraseña</button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <div class="footer-container">
@@ -222,9 +260,9 @@
                 <p>Dirección: Calle 12b #32-62</p>
                 <p>Teléfono: +57 322 8129970</p>
                 <div class="social-links">
-                    <a href="#"><img src="../assets/img/facebook.png" alt="FB"></a>
-                    <a href="#"><img src="../assets/img/ig.png" alt="IG"></a>
-                    <a href="#"><img src="../assets/img/tikok.png" alt="TK"></a>
+                    <a href="https://www.facebook.com" target="_blank" class="fb-link"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" class="ig-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com" target="_blank" class="tk-link"><i class="fa-brands fa-tiktok"></i></a>
                 </div>
             </div>
         </div>
@@ -233,6 +271,7 @@
         </div>
     </footer>
 
+    <script src="../assets/js/api-config.js"></script>
     <script src="../assets/js/main.js"></script>
     <script src="script.js"></script>
 </body>

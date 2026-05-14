@@ -141,11 +141,11 @@
     font-size: 2.2rem;
     font-weight: bold;
     margin-bottom: 40px;
-    text-align: center;
+    text-align: left; /* Alineado a la izquierda para conectar con la cuadrícula del formulario */
     background: white;
     -webkit-background-clip: text;
     background-clip: text;
-    color: white; /* En la imagen parece blanco sólido, no gradiente */
+    color: white; 
 }
 
 /* --- Formulario --- */
@@ -300,6 +300,26 @@
     background: rgba(255, 255, 255, 0.08);
 }
 
+.country-fixed-only {
+    cursor: default;
+}
+
+.country-fixed-only .country-fixed-label {
+    flex: 1;
+    padding: 0 18px;
+    color: var(--text-white);
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.form-group-label {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: var(--text-white);
+}
+
 /* Select wrapper specific */
 .select-wrapper {
     position: relative;
@@ -347,11 +367,17 @@
     margin-top: 30px;
     display: flex;
     align-items: center;
-    gap: 15px;
+    justify-content: space-between; /* Separa texto y botón */
+    padding: 20px 25px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
 }
 
 .password-action span {
     font-weight: bold;
+    color: var(--text-white);
+    font-size: 0.95rem;
 }
 
 .btn-modifier {
@@ -370,10 +396,101 @@
     box-shadow: 0 0 15px var(--morado-glow);
 }
 
+/* --- Modal cambiar contraseña --- */
+.password-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.password-modal.hidden {
+    display: none !important;
+}
+
+.password-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.password-modal-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 24px 24px;
+    border-radius: 20px;
+    background: rgba(18, 12, 32, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.password-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.password-modal-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.password-modal-title {
+    margin: 0 0 20px;
+    font-size: 1.35rem;
+    color: var(--text-white);
+    text-align: center;
+}
+
+.password-modal-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.password-modal-fields label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-top: 6px;
+}
+
+.password-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.password-modal-actions .btn-save,
+.password-modal-actions .btn-cancel {
+    padding: 10px 22px;
+    font-size: 0.95rem;
+}
+
 /* --- Botones Finales --- */
 .form-actions {
     margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separador visual */
     display: flex;
+    justify-content: center; /* Centrado a petición del usuario */
     gap: 20px;
 }
 
@@ -1262,4 +1379,166 @@ footer {
     color: var(--text-gray);
     font-size: 0.85rem;
     letter-spacing: 0.5px;
+}
+
+/* ─── CUPONES — Historial ─────────────────────────────────────────────────── */
+
+/* Pestañas */
+.coupon-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.coupon-tab {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-gray, #aaa);
+    padding: 8px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+.coupon-tab.active,
+.coupon-tab:hover {
+    border-color: var(--cian, #00eeff);
+    color: var(--cian, #00eeff);
+    background: rgba(0, 238, 255, 0.06);
+}
+
+/* Grid de tarjetas */
+.coupon-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+/* Tarjeta individual */
+.cupon-card {
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(0, 238, 255, 0.18);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.cupon-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0, 238, 255, 0.12);
+}
+
+/* Badge tipo de descuento */
+.cupon-badge {
+    background: linear-gradient(90deg, var(--morado, #8600fb), var(--cian, #00eeff));
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.04em;
+}
+.cupon-badge--usado {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-gray, #888);
+}
+
+/* Cuerpo de la tarjeta */
+.cupon-body {
+    padding: 14px 16px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.cupon-desc {
+    font-size: 0.9rem;
+    color: var(--text-white, #eee);
+    line-height: 1.4;
+    margin: 0;
+}
+.cupon-minimo {
+    font-size: 0.78rem;
+    color: var(--text-gray, #aaa);
+}
+.cupon-expira {
+    font-size: 0.78rem;
+    color: var(--text-gray, #aaa);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.cupon-expira--limited {
+    color: #ffb347;   /* naranja para alertar el tiempo limitado */
+}
+.cupon-expira--limited i {
+    animation: pulse-icon 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
+}
+
+/* Footer de la tarjeta */
+.cupon-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    gap: 10px;
+}
+.cupon-codigo {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cian, #00eeff);
+    letter-spacing: 0.08em;
+    user-select: all;
+}
+.cupon-codigo--usado {
+    color: var(--text-gray, #888);
+    text-decoration: line-through;
+}
+
+.btn-copy-cupon {
+    background: transparent;
+    border: 1px solid var(--cian, #00eeff);
+    color: var(--cian, #00eeff);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.btn-copy-cupon:hover {
+    background: rgba(0, 238, 255, 0.1);
+    box-shadow: 0 0 8px rgba(0, 238, 255, 0.25);
+}
+
+.cupon-usado-badge {
+    font-size: 0.78rem;
+    color: var(--text-gray, #888);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Mensajes vacíos / loading */
+.cupones-empty,
+.cupones-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-gray, #aaa);
+    padding: 30px 0;
+    font-size: 0.95rem;
+}
+
+/* Tarjeta usada opacidad reducida */
+.cupon-card--usado {
+    opacity: 0.65;
+    border-color: rgba(255, 255, 255, 0.08);
 }

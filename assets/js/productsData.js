@@ -4,12 +4,15 @@ const productsData = {
         "name": "Aful Performer 5+2",
         "brand": "Aful",
         "price": 900000,
+        "oldPrice": 235000,
+        "discount": "20% OFF",
+        "promoDuration": 15, // Aquí puedes cambiar los minutos de este producto
         "rating": 4.9,
         "sold": 20,
         "stock": 12,
-        "mainImg": "../assets/img/Aful Performe 5+2.png",
+        "mainImg": "../assets/img/performer.png",
         "thumbnails": [
-            "../assets/img/Aful Performe 5+2.png"
+            "../assets/img/performer.png"
         ],
         "bullets": [
             { "icon": "fas fa-microchip", "text": "Tecnología Híbrida 7-Drivers: Sistema avanzado 2DD + 4BA + 1 Micro Planar." },
@@ -25,14 +28,13 @@ const productsData = {
         "name": "Bloody A60",
         "brand": "Bloody",
         "price": 188000,
-        "oldPrice": 235000,
-        "discount": "20% OFF",
+        "promoDuration": 60, // 1 hora
         "rating": 4.8,
         "sold": 150,
         "stock": 45,
-        "mainImg": "../assets/img/bloddy a60.png",
+        "mainImg": "../assets/img/a60.png",
         "thumbnails": [
-            "../assets/img/bloddy a60.png"
+            "../assets/img/a60.png"
         ],
         "bullets": [
             { "icon": "fas fa-bolt", "text": "Light Strike Technology: Respuesta de 0.2ms ultra-rápida." },
@@ -47,15 +49,16 @@ const productsData = {
         "id": "ak820",
         "name": "AK820 MAX",
         "brand": "Ajazz",
-        "price": 79000,
-        "oldPrice": 92900,
-        "discount": "15% OFF",
+        "price": 188000,
+        "oldPrice": 235000,
+        "discount": "40% OFF",
+        "promoDuration": 1440, // 1 día (24 horas)
         "rating": 4.7,
         "sold": 85,
         "stock": 30,
-        "mainImg": "../assets/img/AJAZZ AK820.png",
+        "mainImg": "../assets/img/ak820.png",
         "thumbnails": [
-            "../assets/img/AJAZZ AK820.png"
+            "../assets/img/ak820.png"
         ],
         "bullets": [
             { "icon": "fas fa-keyboard", "text": "Formato 75%: Compacto y funcional con perilla de volumen." },
@@ -74,9 +77,9 @@ const productsData = {
         "rating": 4.9,
         "sold": 10,
         "stock": 5,
-        "mainImg": "../assets/img/Asus Strix OLED.png",
+        "mainImg": "../assets/img/strix.png",
         "thumbnails": [
-            "../assets/img/Asus Strix OLED.png"
+            "../assets/img/strix.png"
         ],
         "bullets": [
             { "icon": "fas fa-tv", "text": "Panel OLED: Negros infinitos y contraste asombroso." },
@@ -86,5 +89,23 @@ const productsData = {
         ],
         "options": ["24\"", "27\""],
         "category": "monitor"
+    },
+    "deepcool-ak620": {
+        "promoDuration": 5 // 2 horas
+    },
+    "g502x": {
+        "promoDuration": 2880 // 2 días
+    },
+    "kz-zs10pro": {
+        "promoDuration": 30 // 30 minutos
+    },
+    "odyssey-g7": {
+        "promoDuration": 4320 // 3 días
+    },
+    "razer-seiren-mini": {
+        "promoDuration": 90 // 1.5 horas
+    },
+    "vgn-v98pro": {
+        "promoDuration": 15 // 15 minutos
     }
 };

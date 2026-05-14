@@ -14,9 +14,16 @@
 
     <!-- FontAwesome 6.5.1 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="../assets/img/logo.png" type="image/png">
 </head>
 
 <body>
+    <!-- Preloader Apple Style -->
+    <div id="winkey-preloader">
+        <img src="../assets/img/logo.png" alt="WinKey Logo" class="loader-logo">
+        <div class="loader-spinner"></div>
+    </div>
+
 
     <!-- Header / Nav (Global) -->
     <header id="main-header">
@@ -35,20 +42,16 @@
                         <a href="#">Categorías <i class="fas fa-chevron-down"></i></a>
                         <div class="megamenu glass">
                             <div class="megamenu-grid">
-                                <a href="catalogo.html?cat=mobiliario" class="megamenu-item"><span>MOBILIARIO</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=organizadores" class="megamenu-item"><span>ORGANIZADORES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=mouse" class="megamenu-item"><span>RATONES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=streaming" class="megamenu-item"><span>STREAMING</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=mandos" class="megamenu-item"><span>MANDOS</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=fuentes" class="megamenu-item"><span>FUENTES DE ALIMENTACIÓN</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=monitor" class="megamenu-item"><span>MONITORES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=cockpits" class="megamenu-item"><span>COCKPITS</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=teclado" class="megamenu-item"><span>TECLADOS</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=audio" class="megamenu-item"><span>AUDIO</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=alfombrillas" class="megamenu-item"><span>ALFOMBRILLAS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=fuentes" class="megamenu-item"><span>FUENTES DE ALIMENTACIÓN</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=gabinetes" class="megamenu-item"><span>GABINETES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=mandos" class="megamenu-item"><span>MANDOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=monitor" class="megamenu-item"><span>MONITORES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=mouse" class="megamenu-item"><span>RATONES</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=refrigeracion" class="megamenu-item"><span>REFRIGERACIÓN</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=combos" class="megamenu-item"><span>COMBOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=streaming" class="megamenu-item"><span>STREAMING</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=teclado" class="megamenu-item"><span>TECLADOS</span> <i class="fas fa-plus"></i></a>
                             </div>
                         </div>
                     </li>
@@ -56,18 +59,25 @@
                         <a href="#">Marcas <i class="fas fa-chevron-down"></i></a>
                         <div class="megamenu">
                             <div class="megamenu-grid">
-                                <a href="catalogo.html?brand=razer" class="megamenu-item"><span>RAZER</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=redragon" class="megamenu-item"><span>REDRAGON</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=logitech" class="megamenu-item"><span>LOGITECH</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=asus" class="megamenu-item"><span>ASUS</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=kz" class="megamenu-item"><span>KZ</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?brand=aful" class="megamenu-item"><span>AFUL</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=hifigo" class="megamenu-item"><span>HIFIGO</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?brand=ajazz" class="megamenu-item"><span>AJAZZ</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=attack-shark" class="megamenu-item"><span>ATTACK SHARK</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=steelseries" class="megamenu-item"><span>STEELSERIES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=corsair" class="megamenu-item"><span>CORSAIR</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=vgn" class="megamenu-item"><span>VGN / VXE</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=asus" class="megamenu-item"><span>ASUS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=bloody" class="megamenu-item"><span>BLOODY</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=cooler-master" class="megamenu-item"><span>COOLER MASTER</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=deepcool" class="megamenu-item"><span>DEEPCOOL</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=elgato" class="megamenu-item"><span>ELGATO</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=glorious" class="megamenu-item"><span>GLORIOUS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=hyperx" class="megamenu-item"><span>HYPERX</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=keychron" class="megamenu-item"><span>KEYCHRON</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=kz" class="megamenu-item"><span>KZ</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=lg" class="megamenu-item"><span>LG</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=logitech" class="megamenu-item"><span>LOGITECH</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=microsoft" class="megamenu-item"><span>MICROSOFT</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=razer" class="megamenu-item"><span>RAZER</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=samsung" class="megamenu-item"><span>SAMSUNG</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=seasonic" class="megamenu-item"><span>SEASONIC</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=vgn" class="megamenu-item"><span>VGN</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=zowie" class="megamenu-item"><span>ZOWIE</span> <i class="fas fa-plus"></i></a>
                             </div>
                         </div>
                     </li>
@@ -82,7 +92,7 @@
 
             <div class="user-actions">
                 <div class="auth-buttons">
-                    <a href="../auth/auth.html" class="btn-signup">Sing Up</a>
+                    <a href="../auth/auth.html#register" class="btn-signup">Sing Up</a>
                     <a href="../auth/auth.html" class="btn-login">Login</a>
                 </div>
                 <a href="../carrito/carrito.html" class="cart-icon">
@@ -104,7 +114,7 @@
             <!-- Galería de Imágenes (Izquierda) -->
             <div class="product-gallery">
                 <div class="main-image-container glass">
-                    <img id="main-product-img" src="../assets/img/Aful Performe 5+2.png" alt="Aful Performer 5+2">
+                    <img id="main-product-img" src="../assets/img/performer.png" alt="Aful Performer 5+2">
                 </div>
                 <div class="thumbnail-list" id="thumb-list">
                     <!-- Dinámico -->
@@ -167,31 +177,38 @@
                     <h3>Reseña</h3>
                 </div>
                 <div class="stats-grid">
+                    <div class="average-col">
+                        <div class="avg-number" id="average-rating-text">0.0</div>
+                        <div class="stars-static" id="summary-stars">
+                            <i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <p class="total-reviews" id="total-reviews-text">0 reseñas</p>
+                    </div>
                     <div class="rating-bars">
                         <div class="bar-row">
                             <span>5 <i class="fas fa-star"></i></span>
-                            <div class="progress-bar"><div class="fill" style="width: 90%;"></div></div>
-                            <span>9</span>
+                            <div class="progress-bar"><div class="fill" id="bar-5" style="width: 0%;"></div></div>
+                            <span id="count-5">0</span>
                         </div>
                         <div class="bar-row">
                             <span>4 <i class="fas fa-star"></i></span>
-                            <div class="progress-bar"><div class="fill" style="width: 40%;"></div></div>
-                            <span>4</span>
+                            <div class="progress-bar"><div class="fill" id="bar-4" style="width: 0%;"></div></div>
+                            <span id="count-4">0</span>
                         </div>
                         <div class="bar-row">
                             <span>3 <i class="fas fa-star"></i></span>
-                            <div class="progress-bar"><div class="fill" style="width: 40%;"></div></div>
-                            <span>4</span>
+                            <div class="progress-bar"><div class="fill" id="bar-3" style="width: 0%;"></div></div>
+                            <span id="count-3">0</span>
                         </div>
                         <div class="bar-row">
                             <span>2 <i class="fas fa-star"></i></span>
-                            <div class="progress-bar"><div class="fill" style="width: 20%;"></div></div>
-                            <span>2</span>
+                            <div class="progress-bar"><div class="fill" id="bar-2" style="width: 0%;"></div></div>
+                            <span id="count-2">0</span>
                         </div>
                         <div class="bar-row">
                             <span>1 <i class="fas fa-star"></i></span>
-                            <div class="progress-bar"><div class="fill" style="width: 10%;"></div></div>
-                            <span>1</span>
+                            <div class="progress-bar"><div class="fill" id="bar-1" style="width: 0%;"></div></div>
+                            <span id="count-1">0</span>
                         </div>
                     </div>
                     <div class="write-review-col">
@@ -208,26 +225,17 @@
                 </div>
                 <div class="tabs-content">
                     <div id="reviews-list" class="tab-pane active">
-                        <!-- Reseña Individual -->
-                        <div class="review-card glass">
-                            <div class="review-user-info">
-                                <img src="../assets/img/perfil.jpg" alt="User" class="user-avatar">
-                                <div class="user-meta">
-                                    <span class="user-name">Lucia</span>
-                                    <span class="review-date">03/03/2026</span>
-                                </div>
-                            </div>
-                            <div class="review-content">
-                                <div class="stars small">
-                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
-                                </div>
-                                <h4>Exelente!</h4>
-                                <p>Llegaron en perfecto estado y bien empacados. La entrega fue rápida y el empaque muy cuidado. Los AFUL superan lo esperado: excelente construcción, muy cómodos y con un sonido equilibrado y detallado. Los graves son profundos pero controlados, los medios naturales y los agudos suaves y precisos. La escena sonora es amplia y con gran separación. Totalmente recomendados, valen cada peso.</p>
-                            </div>
-                        </div>
+                        <!-- Las reseñas se cargan dinámicamente -->
+                        <p class="empty-msg">Cargando reseñas...</p>
+                    </div>
+                    <div id="reviews-pagination" class="pagination-footer" style="display:none; text-align: center; margin-top: 20px; margin-bottom: 20px;">
+                        <button id="btn-load-more-reviews" class="btn-show-more" style="background: transparent; border: 1px solid var(--cian); color: var(--cian); padding: 10px 20px; border-radius: 20px; cursor: pointer; transition: all 0.3s ease;">Mostrar más reseñas <i class="fas fa-chevron-down"></i></button>
                     </div>
                     <div id="questions-list" class="tab-pane">
                         <p class="empty-msg">No hay preguntas aún. ¡Sé el primero en preguntar!</p>
+                        <div id="questions-pagination" class="pagination-footer" style="display:none; text-align: center; margin-top: 20px;">
+                            <button id="btn-load-more-questions" class="btn-show-more" style="background: transparent; border: 1px solid var(--cian); color: var(--cian); padding: 10px 20px; border-radius: 20px; cursor: pointer; transition: all 0.3s ease;">Mostrar más preguntas <i class="fas fa-chevron-down"></i></button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -240,8 +248,8 @@
                     <span>Características</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
-                <div class="accordion-content">
-                    <p>Contenido detallado de las características técnicas del producto...</p>
+                <div class="accordion-content accordion-rich" id="accordion-caracteristicas">
+                    <p class="accordion-placeholder">Cargando información…</p>
                 </div>
             </div>
             <div class="accordion-item glass">
@@ -249,8 +257,8 @@
                     <span>Diseño</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
-                <div class="accordion-content">
-                    <p>Detalles sobre el diseño ergonómico y estética...</p>
+                <div class="accordion-content accordion-rich" id="accordion-diseno">
+                    <p class="accordion-placeholder">Cargando información…</p>
                 </div>
             </div>
             <div class="accordion-item glass">
@@ -258,8 +266,8 @@
                     <span>Paquete incluido</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
-                <div class="accordion-content">
-                    <p>Contenido de la caja: Cable, almohadillas, estuche...</p>
+                <div class="accordion-content accordion-rich" id="accordion-paquete">
+                    <p class="accordion-placeholder">Cargando información…</p>
                 </div>
             </div>
             <div class="accordion-item glass">
@@ -267,8 +275,8 @@
                     <span>Descarga de software</span>
                     <i class="fas fa-chevron-down"></i>
                 </div>
-                <div class="accordion-content">
-                    <p>Manuales y drivers (si aplica)...</p>
+                <div class="accordion-content accordion-rich" id="accordion-software">
+                    <p class="accordion-placeholder">Cargando información…</p>
                 </div>
             </div>
         </section>
@@ -283,7 +291,7 @@
                         <div class="product-overlay">
                             <a href="detalle-producto.html?id=a60" class="btn-view-detail"><i class="fas fa-eye"></i></a>
                         </div>
-                        <img src="../assets/img/bloddy a60.png" alt="Bloody A60">
+                        <img src="../assets/img/a60.png" alt="Bloody A60">
                     </div>
                     <div class="mini-info">
                         <span class="brand">Bloody</span>
@@ -298,7 +306,7 @@
                         <div class="product-overlay">
                             <a href="detalle-producto.html?id=ak820" class="btn-view-detail"><i class="fas fa-eye"></i></a>
                         </div>
-                        <img src="../assets/img/AJAZZ AK820.png" alt="AK820 MAX">
+                        <img src="../assets/img/ak820.png" alt="AK820 MAX">
                     </div>
                     <div class="mini-info">
                         <span class="brand">Ajazz</span>
@@ -313,7 +321,7 @@
                         <div class="product-overlay">
                             <a href="detalle-producto.html?id=strix" class="btn-view-detail"><i class="fas fa-eye"></i></a>
                         </div>
-                        <img src="../assets/img/Asus Strix OLED.png" alt="Strix OLED">
+                        <img src="../assets/img/strix.png" alt="Strix OLED">
                     </div>
                     <div class="mini-info">
                         <span class="brand">Asus</span>
@@ -328,7 +336,7 @@
                         <div class="product-overlay">
                             <a href="detalle-producto.html?id=performer" class="btn-view-detail"><i class="fas fa-eye"></i></a>
                         </div>
-                        <img src="../assets/img/Aful Performe 5+2.png" alt="Performer 5+2">
+                        <img src="../assets/img/performer.png" alt="Performer 5+2">
                     </div>
                     <div class="mini-info">
                         <span class="brand">Aful</span>
@@ -357,30 +365,20 @@
 
                 <form id="review-form">
                     <div class="form-group">
-                        <label>Titulo del review (100)</label>
-                        <input type="text" id="review-title" maxlength="100" minlength="5" required>
+                        <label>TÍTULO DE LA RESEÑA</label>
+                        <input type="text" id="review-title" placeholder="Ej: ¡Increíble producto!" maxlength="100" minlength="5" required>
                     </div>
                     <div class="form-group">
-                        <label>Contenido</label>
-                        <textarea id="review-content" minlength="10" maxlength="500" required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Foto (Opcional)</label>
-                        <div class="upload-square" id="photo-upload">
-                            <i class="fas fa-image"></i>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Mostrar nombre</label>
-                        <input type="text" id="review-name" minlength="2" maxlength="50" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Direccion de correo</label>
-                        <input type="email" id="review-email" required>
+                        <label>TU COMENTARIO</label>
+                        <textarea id="review-content" placeholder="Cuéntanos tu experiencia..." minlength="10" maxlength="500" required></textarea>
                     </div>
 
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="review-anon" name="es_anonimo">
+                        <label for="review-anon">Publicar como anónimo (Ocultar mi nombre y foto)</label>
+                    </div>
                     <div class="form-actions">
-                        <button type="submit" class="btn-submit">Enviar pregunta</button>
+                        <button type="submit" class="btn-submit-review">PUBLICAR RESEÑA</button>
                     </div>
                 </form>
             </div>
@@ -410,9 +408,9 @@
                 <p>Dirección: Calle 12b #32-62</p>
                 <p>Teléfono: +57 322 8129970</p>
                 <div class="social-links">
-                    <a href="#"><img src="../assets/img/facebook.png" alt="FB"></a>
-                    <a href="#"><img src="../assets/img/ig.png" alt="IG"></a>
-                    <a href="#"><img src="../assets/img/tikok.png" alt="TK"></a>
+                    <a href="https://www.facebook.com" target="_blank" class="fb-link"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" class="ig-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com" target="_blank" class="tk-link"><i class="fa-brands fa-tiktok"></i></a>
                 </div>
             </div>
         </div>
@@ -422,6 +420,8 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="../assets/js/api-config.js"></script>
+    <script src="../assets/js/winkey-api.js"></script>
     <script src="../assets/js/main.js"></script>
     <script src="../assets/js/productsData.js"></script>
     <script src="detalle-producto.js"></script>

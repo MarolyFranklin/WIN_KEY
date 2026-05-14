@@ -157,3 +157,109 @@ header .header-container {
     opacity: 1;
     transform: rotate(90deg);
 }
+
+/* --- Social Links Footer --- */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.1rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.social-links a i {
+    transition: all 0.4s;
+}
+
+/* Hover Efectos Divertidos */
+.social-links a:hover {
+    transform: translateY(-8px) rotate(8deg);
+    border-color: transparent;
+    color: white;
+}
+
+/* Facebook */
+.social-links a.fb-link:hover {
+    background: #1877F2;
+    box-shadow: 0 10px 20px rgba(24, 119, 242, 0.4);
+}
+
+/* Instagram */
+.social-links a.ig-link:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 10px 20px rgba(220, 39, 67, 0.4);
+}
+
+/* TikTok */
+.social-links a.tk-link:hover {
+    background: #000;
+    box-shadow: 3px 3px 0px #ff0050, -3px -3px 0px #00f2ea;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.social-links a:hover i {
+    transform: scale(1.2);
+}
+
+/* --- Preloader WinKey --- */
+#winkey-preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #050505;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+}
+
+#winkey-preloader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-logo {
+    width: 60px;
+    margin-bottom: 40px;
+    filter: drop-shadow(0 0 15px rgba(0, 238, 255, 0.4));
+    animation: pulseLogo 2s ease-in-out infinite;
+}
+
+.loader-spinner {
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-top-color: var(--cian);
+    border-radius: 50%;
+    animation: spin 0.8s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulseLogo {
+    0%, 100% { transform: scale(1); opacity: 0.5; filter: drop-shadow(0 0 5px rgba(0, 238, 255, 0.2)); }
+    50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 20px rgba(0, 238, 255, 0.6)); }
+}
+
+body.no-scroll-preloader {
+    overflow: hidden !important;
+}

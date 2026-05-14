@@ -392,6 +392,14 @@ h2 {
     transform: scale(1.1);
 }
 
+/* Botones sociales (antes eran enlaces <a>) */
+button.social-btn {
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+}
+
 .auth-footer-text {
     margin-top: 20px;
     color: var(--text-gray);

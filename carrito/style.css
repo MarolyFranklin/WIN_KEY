@@ -1,5 +1,26 @@
 /* === ESTILOS CARRITO Y CHECKOUT - WINKEY === */
 
+.cart-api-status,
+.cart-login-hint {
+    color: var(--text-gray, #aaa);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.cart-login-hint a {
+    color: var(--accent-cyan, #00eeff);
+    text-decoration: underline;
+}
+
+.cart-empty-msg {
+    padding: 20px;
+    color: var(--text-light, #ccc);
+}
+
+.cart-empty-msg a {
+    color: var(--accent-cyan, #00eeff);
+}
+
 /* --- Layout Base --- */
 .cart-page {
     padding-top: 12vh; /* Coincide con la altura del header fijo */
@@ -12,10 +33,11 @@
 }
 
 .cart-container {
-    max-width: 1200px;
+    width: 94% !important;
+    max-width: 1350px !important; /* Más contenido y menos disperso */
     margin: 0 auto;
-    padding: 40px 20px;
-    flex: 1; /* Esto hace que el contenedor de contenido empuje al footer */
+    padding: 60px 0 !important;
+    flex: 1;
 }
 
 /* --- Header / Nav --- */
@@ -216,13 +238,17 @@ header#main-header {
 /* --- Breadcrumbs --- */
 .cart-breadcrumbs {
     color: var(--text-gray);
-    font-size: 0.9rem;
-    margin-bottom: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    text-align: left;
+    margin-left: 25px; /* Sincronizado con el padding interno de las tarjetas */
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .cart-breadcrumbs .active {
-    color: var(--text-white);
-    font-weight: bold;
+    color: var(--cian);
+    font-weight: 700;
 }
 
 .bc-separator {
@@ -231,34 +257,48 @@ header#main-header {
 
 /* --- Títulos --- */
 .page-title {
-    font-size: 2.2rem;
-    margin-bottom: 30px;
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 50px;
     position: relative;
     display: inline-block;
+    text-align: left;
+    letter-spacing: -1.5px;
+    margin-left: 25px; /* Sincronizado con el padding interno de las tarjetas */
+    padding-left: 0;
+    background: linear-gradient(90deg, #fff, rgba(255,255,255,0.7));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .page-title::after {
     content: '';
     position: absolute;
-    bottom: -5px;
+    bottom: -8px;
     left: 0;
     width: 100%;
-    height: 3px;
+    height: 4px;
     background: linear-gradient(90deg, var(--cian), transparent);
+    border-radius: 2px;
 }
 
 /* --- Layout Principal (Flex) --- */
 .cart-layout {
     display: flex;
-    gap: 30px;
+    gap: 40px;
     align-items: flex-start;
-    padding-bottom: 50px; /* Margen de seguridad antes del footer */
+    padding-bottom: 50px;
+    margin: 0;
+    padding-left: 0;
+    width: 100%;
 }
 
 .step-view {
     display: none;
     width: 100%;
     gap: 30px;
+    margin: 0;
+    padding: 0;
 }
 
 .step-view.active {
@@ -267,35 +307,91 @@ header#main-header {
 
 .cart-main-content, .checkout-main-content {
     flex: 1;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 /* --- Tabla de Productos --- */
 .cart-table-header {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr 50px;
-    padding: 15px 20px;
-    color: var(--text-gray);
-    font-size: 1.1rem;
-    border-bottom: 2px solid var(--morado);
-    margin-bottom: 20px;
+    grid-template-columns: 2.5fr 100px 100px 140px 140px 60px;
+    gap: 15px;
+    padding: 15px 25px;
+    color: rgba(255, 255, 255, 0.7); /* Más brillante para resaltar */
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 25px;
     text-align: center;
+    align-items: center;
+    width: 100%;
+    margin-left: 0;
+    box-sizing: border-box;
 }
 
-.col-prod { text-align: left; }
+.col-prod { 
+    text-align: left; 
+    display: flex;
+    justify-content: flex-start;
+}
 
 .cart-item {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr 50px;
+    grid-template-columns: 2.5fr 100px 100px 140px 140px 60px;
+    gap: 15px;
     align-items: center;
-    padding: 20px;
-    border-radius: 15px;
+    padding: 20px 25px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(15, 10, 25, 0.4) 100%); /* Fondo premium */
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
     margin-bottom: 15px;
     text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Transición con rebote sutil */
+    width: 100%;
+    margin-left: 0;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Detalle de neón oculto que aparece al hacer hover */
+.cart-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--cian);
+    box-shadow: 0 0 15px var(--cian);
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.item-color {
+    color: var(--text-gray);
+    font-weight: 500;
+}
+
+.cart-item:hover {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(15, 10, 25, 0.6) 100%);
+    border-color: rgba(0, 238, 255, 0.2);
+    transform: translateY(-4px); /* Elevación flotante */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(0, 238, 255, 0.03);
+}
+
+.cart-item:hover::before {
+    opacity: 1; /* Enciende la línea neón lateral */
 }
 
 .item-info {
     display: flex;
     align-items: center;
+    justify-content: flex-start; /* Fuerza la alineación a la izquierda */
     gap: 20px;
     text-align: left;
 }
@@ -304,13 +400,25 @@ header#main-header {
     width: 80px;
     height: 80px;
     object-fit: contain;
-    background: rgba(255,255,255,0.05);
-    border-radius: 10px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.2) 100%); /* Foco de luz detrás del producto */
+    border-radius: 12px;
+    padding: 5px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.cart-item:hover .item-img img {
+    transform: scale(1.08); /* Zoom sutil al hacer hover en la tarjeta */
 }
 
 .item-details h3 {
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: 1.25rem; /* Más grande e imponente */
+    font-weight: 700;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.5) 100%); /* Efecto metálico/cristal */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
 /* --- Controles de Cantidad --- */
@@ -339,53 +447,79 @@ header#main-header {
 
 /* --- Precios --- */
 .price-val, .subtotal-val {
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--cian);
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 10px rgba(0, 238, 255, 0.3);
 }
 
 .btn-delete {
-    background: none;
-    border: 1px solid rgba(0, 238, 255, 0.5);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: var(--text-gray);
-    border-radius: 8px;
-    padding: 8px;
+    border-radius: 10px;
+    padding: 10px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .btn-delete:hover {
-    background: rgba(255,0,0,0.2);
-    border-color: #ff4d4d;
-    color: white;
+    background: rgba(255, 50, 50, 0.15);
+    border-color: rgba(255, 50, 50, 0.6);
+    color: #ff4d4d;
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 0 15px rgba(255, 50, 50, 0.3);
+}
+
+/* --- Ajuste de espaciado en celdas para evitar amontonamiento --- */
+.col-cant, .col-precio, .col-subt {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.price-val, .subtotal-val {
+    font-size: 1.1rem;
+    color: var(--text-white);
+    letter-spacing: 0.5px;
 }
 
 /* --- Sidebar de Resumen --- */
 .cart-summary {
-    width: 350px;
-    padding: 25px;
-    border-radius: 20px;
-    border-top: 3px solid var(--morado);
+    width: 500px; /* Aumentado para mejor presencia sin ser excesivo */
+    padding: 35px;
+    background: rgba(15, 10, 25, 0.8);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    border-top: 5px solid var(--cian);
     position: sticky;
-    top: 15vh;
+    top: 120px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    transition: all 0.4s ease;
 }
 
 .summary-title {
-    font-size: 1.4rem;
-    color: var(--text-gray);
-    font-weight: 300;
-    margin-bottom: 15px;
+    font-size: 1.5rem; /* Reducido de 1.8rem */
+    color: var(--text-white);
+    font-weight: 600;
+    margin-bottom: 25px;
+    letter-spacing: -0.5px;
+    text-align: center; /* Centrado a petición del usuario */
 }
 
 .summary-divider {
     height: 1px;
-    background: rgba(255,255,255,0.1);
-    margin-bottom: 20px;
+    background: linear-gradient(90deg, transparent, var(--morado), transparent); /* Gradiente simétrico para coincidir con el título centrado */
+    margin-bottom: 30px;
 }
 
 .summary-row {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 15px;
-    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-size: 1.05rem; /* Reducido de 1.2rem */
 }
 
 .val-cyan { color: var(--cian); }
@@ -417,10 +551,10 @@ header#main-header {
 }
 
 .val-total {
-    font-size: 1.8rem;
+    font-size: 1.9rem; /* Reducido de 2.2rem */
     color: var(--cian);
-    font-weight: bold;
-    text-shadow: 0 0 10px var(--cian-glow);
+    font-weight: 800;
+    text-shadow: 0 0 15px var(--cian-glow);
 }
 
 .vat-info {
@@ -473,9 +607,10 @@ header#main-header {
 
 .user-address-card .user-card-content {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 25px;
     position: relative;
+    padding-right: 56px;
 }
 
 .user-avatar img {
@@ -521,6 +656,13 @@ header#main-header {
     height: 40px;
     border-radius: 8px;
     cursor: pointer;
+}
+
+a.btn-edit-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
 }
 
 .card-title {
@@ -573,6 +715,85 @@ header#main-header {
     gap: 10px;
     color: var(--text-gray);
     font-size: 1.2rem;
+}
+
+.payment-icon-solo {
+    font-size: 1.25rem;
+    color: var(--cian, #00eeff);
+    margin-left: auto;
+}
+
+.checkout-payment-intro {
+    color: var(--text-gray, #aaa);
+    font-size: 0.9rem;
+    margin: -8px 0 16px;
+    line-height: 1.4;
+}
+
+.checkout-payment-options-scroll {
+    max-height: 340px;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 16px;
+}
+
+.checkout-payment-footer-banner {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 16px;
+    text-align: center;
+}
+
+.checkout-pagos-img {
+    max-width: 100%;
+    height: auto;
+    opacity: 0.95;
+}
+
+.checkout-payment-note {
+    font-size: 0.8rem;
+    color: var(--text-gray, #888);
+    margin-top: 10px;
+    line-height: 1.4;
+}
+
+.checkout-google-logo {
+    flex-shrink: 0;
+}
+
+.checkout-profile-title {
+    margin-bottom: 16px;
+}
+
+.checkout-loading-msg,
+.checkout-error-msg,
+.checkout-no-address {
+    color: var(--text-gray, #aaa);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.checkout-no-address a {
+    color: var(--cian, #00eeff);
+    text-decoration: underline;
+}
+
+.user-info-text .user-mail {
+    font-size: 0.85rem;
+    color: var(--text-gray, #999);
+    margin-bottom: 8px;
+}
+
+.checkout-addr-heading {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cian, #00eeff);
+    margin: 12px 0 6px;
+}
+
+.user-country {
+    font-size: 0.85rem;
+    color: var(--text-gray, #aaa);
 }
 
 .card-title-centered {
@@ -737,4 +958,556 @@ footer {
     -webkit-text-fill-color: transparent;
     color: transparent;
     display: inline-block;
+}
+
+/* Checkout inline antiguo: oculto (pago por modal) */
+.cart-checkout-inline-hidden {
+    display: none !important;
+}
+
+/* --- Modales pago / éxito --- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.modal-overlay.is-open {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-panel {
+    position: relative;
+    max-width: 440px;
+    width: 100%;
+    max-height: min(90vh, 720px);
+    overflow-y: auto;
+    padding: 28px 24px 24px;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 238, 255, 0.25);
+    box-shadow: 0 0 40px rgba(0, 238, 255, 0.12), 0 20px 50px rgba(0, 0, 0, 0.5);
+    animation: modalPop 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-gray, #aaa);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.modal-close-btn:hover {
+    background: rgba(0, 238, 255, 0.15);
+    color: var(--cian, #00eeff);
+}
+
+.modal-payment-header h2 {
+    font-size: 1.45rem;
+    margin: 0 0 8px;
+    background: linear-gradient(90deg, var(--morado, #c001ff), var(--cian, #00eeff));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modal-pay-sub {
+    color: var(--text-gray, #aaa);
+    font-size: 0.9rem;
+    margin: 0 0 18px;
+    line-height: 1.4;
+}
+
+.glass-inner.modal-pay-amount,
+.modal-pay-amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    background: rgba(0, 238, 255, 0.06);
+    border: 1px solid rgba(0, 238, 255, 0.2);
+}
+
+.modal-pay-amount span {
+    color: var(--text-gray, #ccc);
+    font-size: 0.95rem;
+}
+
+.modal-pay-amount strong {
+    font-size: 1.35rem;
+    color: var(--cian, #00eeff);
+    letter-spacing: 0.5px;
+}
+
+.modal-payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.modal-pay-option {
+    display: block;
+    cursor: pointer;
+    margin: 0;
+}
+
+.modal-pay-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-pay-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.modal-pay-option input:checked + .modal-pay-card {
+    border-color: rgba(0, 238, 255, 0.55);
+    box-shadow: 0 0 16px rgba(0, 238, 255, 0.2);
+    background: rgba(0, 238, 255, 0.08);
+}
+
+.modal-pay-card i {
+    font-size: 1.35rem;
+    color: var(--text-light, #ddd);
+}
+
+.modal-pay-card .fab + .fab {
+    margin-left: -6px;
+}
+
+.modal-google-txt {
+    font-weight: 600;
+    color: var(--text-light, #eee);
+}
+
+.modal-pay-footer {
+    text-align: center;
+}
+
+.modal-btn-primary {
+    width: 100%;
+}
+
+.modal-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.modal-success-panel {
+    text-align: center;
+    max-width: 400px;
+}
+
+.modal-success-icon {
+    font-size: 4rem;
+    color: #3dff9a;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(61, 255, 154, 0.45));
+}
+
+.modal-success-panel h2 {
+    margin: 0 0 10px;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.modal-success-text {
+    color: var(--text-gray, #bbb);
+    margin: 0 0 22px;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.modal-success-method {
+    color: var(--cian, #00eeff);
+    font-size: 0.9rem;
+    margin: -12px 0 18px;
+    min-height: 1.2em;
+}
+
+/* ─── ESTILOS CUPONES (carrito sidebar) ─── */
+.coupon-box {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.coupon-box input {
+    border: 1px solid var(--cian, #00eeff);
+    border-radius: 8px;
+    padding: 5px 10px;
+    width: 110px;
+    background: rgba(0, 238, 255, 0.06);
+    color: var(--text-white, #fff);
+    font-size: 0.85rem;
+    outline: none;
+    transition: box-shadow 0.2s;
+}
+.coupon-box input:focus {
+    box-shadow: 0 0 8px rgba(0, 238, 255, 0.35);
+}
+
+.btn-coupon-apply {
+    background: transparent;
+    border: 1px solid var(--cian, #00eeff);
+    color: var(--cian, #00eeff);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.btn-coupon-apply:hover {
+    background: rgba(0, 238, 255, 0.12);
+    box-shadow: 0 0 10px rgba(0, 238, 255, 0.3);
+}
+.btn-coupon-apply:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Fila descuento aplicado */
+.summary-coupon-discount .coupon-tag {
+    color: #0dff00;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.val-discount {
+    color: #0dff00;
+    font-weight: bold;
+}
+
+/* Etiqueta cupón readonly en checkout */
+.coupon-box-readonly {
+    background: none;
+    border: none;
+    padding: 0;
+}
+.coupon-applied-label {
+    color: var(--text-gray, #aaa);
+    font-size: 0.9rem;
+}
+
+/* ── Fila cupón: label + código inline ── */
+.summary-coupon {
+    align-items: center;
+}
+.coupon-label-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+/* Código del cupón activo que aparece junto al label */
+.coupon-active-code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0dff00;
+    letter-spacing: 0.06em;
+    background: rgba(13, 255, 0, 0.08);
+    border: 1px solid rgba(13, 255, 0, 0.25);
+    border-radius: 5px;
+    padding: 1px 7px;
+    /* Oculto cuando está vacío */
+}
+.coupon-active-code:empty {
+    display: none;
+}
+
+/* ── Cupón activo row (sidebar) ── */
+.cupon-activo-label {
+    color: #0dff00;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.btn-coupon-remove {
+    background: transparent;
+    border: 1px solid rgba(255, 77, 77, 0.5);
+    color: #ff4d4d;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+.btn-coupon-remove:hover {
+    background: rgba(255, 77, 77, 0.18);
+    box-shadow: 0 0 8px rgba(255, 77, 77, 0.35);
+    transform: scale(1.1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MODAL DE SELECCIÓN DE CUPONES
+═══════════════════════════════════════════════════════════ */
+.modal-cupones-panel {
+    width: min(520px, 95vw);
+    max-height: 90vh;
+    border-radius: 22px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(0, 238, 255, 0.2);
+    box-shadow: 0 0 60px rgba(134, 0, 251, 0.2), 0 20px 60px rgba(0,0,0,0.6);
+    animation: slideUpModal 0.28s cubic-bezier(0.22,1,0.36,1);
+}
+
+@keyframes slideUpModal {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Cabecera del modal */
+.modal-cupones-header {
+    padding: 28px 28px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+}
+
+.modal-cupones-icon {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--morado, #8600fb), var(--cian, #00eeff));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.modal-cupones-header h2 {
+    font-size: 1.5rem;
+    margin: 0 0 6px;
+    color: var(--text-white, #fff);
+}
+
+.modal-cupones-sub {
+    font-size: 0.88rem;
+    color: var(--text-gray, #aaa);
+    margin: 0;
+}
+
+/* Lista scrollable de cupones */
+.modal-cupones-list {
+    overflow-y: auto;
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.modal-cupones-loading,
+.modal-cupones-empty {
+    text-align: center;
+    color: var(--text-gray, #aaa);
+    padding: 40px 20px;
+    font-size: 0.95rem;
+}
+
+/* ── Item de cupón dentro del modal ── */
+/* ── Tarjeta de cupón ── */
+.mcitem {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 238, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+    transition: border-color 0.22s, box-shadow 0.22s;
+    flex-shrink: 0;   /* evita que se compriman en el flex container */
+}
+.mcitem:not(.mcitem--disabled):hover {
+    border-color: rgba(0, 238, 255, 0.45);
+    box-shadow: 0 0 22px rgba(0, 238, 255, 0.1);
+}
+.mcitem--disabled {
+    opacity: 0.48;
+}
+
+/* ── Encabezado: badge a la izquierda, botón Usar a la derecha ── */
+.mcitem-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: linear-gradient(100deg, var(--morado, #8600fb) 0%, var(--cian, #00eeff) 100%);
+    gap: 10px;
+}
+.mcitem-header--disabled {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Pill del porcentaje/valor dentro del header */
+.mcitem-badge-pill {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.06em;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* Botón "✓ Usar" dentro del header */
+.mcitem-use-btn {
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    color: #fff;
+    border-radius: 8px;
+    padding: 5px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.18s, box-shadow 0.18s, transform 0.15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.mcitem-use-btn:hover {
+    background: rgba(255, 255, 255, 0.38);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+    transform: scale(1.04);
+}
+.mcitem-use-btn--disabled {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: rgba(255,255,255,0.4);
+    cursor: not-allowed;
+}
+.mcitem-use-btn--disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ── Contenido de la tarjeta ── */
+.mcitem-content {
+    padding: 12px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mcitem-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.mcitem-codigo {
+    font-family: 'Courier New', monospace;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--cian, #00eeff);
+    letter-spacing: 0.07em;
+}
+
+.mcitem-ahorro {
+    font-size: 0.82rem;
+    color: var(--text-gray, #aaa);
+    white-space: nowrap;
+}
+.mcitem-ahorro--ok {
+    color: #0dff00;
+    font-weight: 700;
+}
+
+.mcitem-desc {
+    font-size: 0.83rem;
+    color: var(--text-gray, #bbb);
+    margin: 0;
+    line-height: 1.45;
+}
+
+.mcitem-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+}
+.mcitem-warning {
+    font-size: 0.75rem;
+    color: #ff9f43;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.mcitem-expira {
+    font-size: 0.75rem;
+    color: #ffb347;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* --- Media Queries para Títulos --- */
+@media (max-width: 1023px) {
+    .page-title {
+        font-size: 2.2rem;
+        margin-left: 20px;
+    }
+    .cart-breadcrumbs {
+        margin-left: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-title {
+        font-size: 1.6rem;
+        margin-left: 15px;
+        margin-bottom: 25px !important;
+    }
+    .cart-breadcrumbs {
+        margin-left: 15px;
+        font-size: 0.8rem;
+    }
 }

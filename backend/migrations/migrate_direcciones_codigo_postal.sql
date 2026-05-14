@@ -1,0 +1,2 @@
+-- Usa en su lugar el archivo: actualizar_tabla_direcciones.sql
+-- (phpMyAdmin: importar o pegar y ejecutar ese archivo completo).

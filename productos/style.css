@@ -187,6 +187,31 @@ header {
     margin-bottom: 30px;
 }
 
+/* Cabecera del Sidebar (Global) */
+.sidebar-mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-mobile-header h4 {
+    margin: 0 !important;
+    font-size: 1.2rem;
+    color: var(--cian);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none !important; /* Quitar el borde inferior que tienen los otros h4 */
+}
+
+/* En PC ocultamos el botón de cerrar */
+.close-sidebar-btn {
+    display: none;
+}
+
+
 .filter-group h4 {
     color: var(--cian);
     font-size: 1.2rem;
@@ -221,6 +246,22 @@ header {
     accent-color: var(--cian);
     width: 18px;
     height: 18px;
+}
+
+.filter-group-scrollable ul {
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 8px;
+    scrollbar-gutter: stable;
+}
+
+.filter-group-scrollable ul::-webkit-scrollbar {
+    width: 6px;
+}
+
+.filter-group-scrollable ul::-webkit-scrollbar-thumb {
+    background: rgba(0, 238, 255, 0.35);
+    border-radius: 4px;
 }
 
 
@@ -285,6 +326,13 @@ header {
     box-shadow: 0 0 10px var(--morado-glow);
 }
 
+.size-btn.active {
+    border-color: var(--cian);
+    background: rgba(0, 238, 255, 0.12);
+    color: var(--cian);
+    box-shadow: 0 0 12px rgba(0, 238, 255, 0.35);
+}
+
 /* --- Swatches de Color --- */
 .color-swatches {
     display: flex;
@@ -299,11 +347,20 @@ header {
     cursor: pointer;
     border: 2px solid rgba(255, 255, 255, 0.2);
     transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 0;
 }
 
 .swatch:hover {
     transform: scale(1.2);
     border-color: white;
+}
+
+.swatch.selected {
+    transform: scale(1.15);
+    border-color: var(--cian);
+    box-shadow: 0 0 0 2px rgba(0, 238, 255, 0.5), 0 0 14px rgba(0, 238, 255, 0.45);
 }
 
 .color-cian { background-color: var(--cian); box-shadow: 0 0 5px var(--cian); }
@@ -313,6 +370,7 @@ header {
 .color-red { background-color: #FF0000; box-shadow: 0 0 5px #FF0000; }
 .color-black { background-color: #000; border-color: rgba(255,255,255,0.4); }
 .color-white { background-color: #FFF; border-color: rgba(0,0,0,0.4); }
+.color-blue { background-color: #0088FF; box-shadow: 0 0 5px #0088FF; }
 
 .btn-apply {
     width: 100%;
@@ -365,6 +423,59 @@ header {
     outline: none;
     cursor: pointer;
 }
+
+/* --- Stock Status Premium Styles --- */
+.product-card {
+    position: relative; /* Asegura que el badge flote correctamente */
+}
+
+.stock-tag.out {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    background: rgba(255, 61, 61, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ff4d4d;
+    font-size: 0.7rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 77, 77, 0.4);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.2);
+    animation: pulseStock 2s infinite;
+}
+
+@keyframes pulseStock {
+    0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+}
+
+.price-stock-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.btn-add.out-of-stock {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+    border-color: transparent;
+    opacity: 0.6;
+}
+
+.btn-add.out-of-stock:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+}
+
 
 /* Redis de Productos (Consistente con Home) */
 .products-grid {
@@ -511,7 +622,46 @@ header {
     background: var(--morado);
 }
 
-/* --- Dropdown de Usuario (Inyectado por main.js) --- */
+/* --- Botón Mostrar Más --- */
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+    width: 100%;
+}
+
+.btn-load-more {
+    background: transparent;
+    border: 2px solid var(--cian);
+    color: var(--cian);
+    padding: 14px 45px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 15px rgba(0, 238, 255, 0.1);
+}
+
+.btn-load-more:hover {
+    background: var(--cian);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px rgba(0, 238, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+.btn-load-more.hidden {
+    display: none;
+}
+
+.load-more-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0;
+    width: 100%;
+}
+
 .user-profile-nav {
     position: relative;
     display: flex;
@@ -700,15 +850,18 @@ footer {
     }
 }
 
-/* Responsivo */
-@media (max-width: 900px) {
-    .catalog-container {
-        grid-template-columns: 1fr;
-    }
-
-    .filters-sidebar {
-        display: none;
-    }
-
-    /* En móviles los filtros deberían ser un botón colapsable */
+/* Estado de carga / errores API catálogo */
+.catalog-api-status {
+    margin: 0 0 12px;
+    color: var(--text-gray, #888);
+    font-size: 0.95rem;
+    min-height: 1.25em;
 }
+
+.promo-empty {
+    padding: 24px;
+    color: var(--text-gray, #888);
+    text-align: center;
+}
+
+/* Estilos responsive en assets/css/responsive.css */

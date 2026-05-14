@@ -14,9 +14,16 @@
 
     <!-- FontAwesome 6.5.1 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="../assets/img/logo.png" type="image/png">
 </head>
 
 <body>
+    <!-- Preloader Apple Style -->
+    <div id="winkey-preloader">
+        <img src="../assets/img/logo.png" alt="WinKey Logo" class="loader-logo">
+        <div class="loader-spinner"></div>
+    </div>
+
 
     <!-- Header / Nav (Global) -->
     <header id="main-header">
@@ -35,20 +42,16 @@
                         <a href="#">Categorías <i class="fas fa-chevron-down"></i></a>
                         <div class="megamenu glass">
                             <div class="megamenu-grid">
-                                <a href="catalogo.html?cat=mobiliario" class="megamenu-item"><span>MOBILIARIO</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=organizadores" class="megamenu-item"><span>ORGANIZADORES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=mouse" class="megamenu-item"><span>RATONES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=streaming" class="megamenu-item"><span>STREAMING</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=mandos" class="megamenu-item"><span>MANDOS</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=fuentes" class="megamenu-item"><span>FUENTES DE ALIMENTACIÓN</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=monitor" class="megamenu-item"><span>MONITORES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=cockpits" class="megamenu-item"><span>COCKPITS</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=teclado" class="megamenu-item"><span>TECLADOS</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=audio" class="megamenu-item"><span>AUDIO</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=alfombrillas" class="megamenu-item"><span>ALFOMBRILLAS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=fuentes" class="megamenu-item"><span>FUENTES DE ALIMENTACIÓN</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=gabinetes" class="megamenu-item"><span>GABINETES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=mandos" class="megamenu-item"><span>MANDOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=monitor" class="megamenu-item"><span>MONITORES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=mouse" class="megamenu-item"><span>RATONES</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=refrigeracion" class="megamenu-item"><span>REFRIGERACIÓN</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=combos" class="megamenu-item"><span>COMBOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=streaming" class="megamenu-item"><span>STREAMING</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=teclado" class="megamenu-item"><span>TECLADOS</span> <i class="fas fa-plus"></i></a>
                             </div>
                         </div>
                     </li>
@@ -56,18 +59,25 @@
                         <a href="#">Marcas <i class="fas fa-chevron-down"></i></a>
                         <div class="megamenu">
                             <div class="megamenu-grid">
-                                <a href="catalogo.html?brand=razer" class="megamenu-item"><span>RAZER</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=redragon" class="megamenu-item"><span>REDRAGON</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=logitech" class="megamenu-item"><span>LOGITECH</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=asus" class="megamenu-item"><span>ASUS</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=kz" class="megamenu-item"><span>KZ</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?brand=aful" class="megamenu-item"><span>AFUL</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=hifigo" class="megamenu-item"><span>HIFIGO</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?brand=ajazz" class="megamenu-item"><span>AJAZZ</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=attack-shark" class="megamenu-item"><span>ATTACK SHARK</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=steelseries" class="megamenu-item"><span>STEELSERIES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=corsair" class="megamenu-item"><span>CORSAIR</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=vgn" class="megamenu-item"><span>VGN / VXE</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=asus" class="megamenu-item"><span>ASUS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=bloody" class="megamenu-item"><span>BLOODY</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=cooler-master" class="megamenu-item"><span>COOLER MASTER</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=deepcool" class="megamenu-item"><span>DEEPCOOL</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=elgato" class="megamenu-item"><span>ELGATO</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=glorious" class="megamenu-item"><span>GLORIOUS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=hyperx" class="megamenu-item"><span>HYPERX</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=keychron" class="megamenu-item"><span>KEYCHRON</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=kz" class="megamenu-item"><span>KZ</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=lg" class="megamenu-item"><span>LG</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=logitech" class="megamenu-item"><span>LOGITECH</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=microsoft" class="megamenu-item"><span>MICROSOFT</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=razer" class="megamenu-item"><span>RAZER</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=samsung" class="megamenu-item"><span>SAMSUNG</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=seasonic" class="megamenu-item"><span>SEASONIC</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=vgn" class="megamenu-item"><span>VGN</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=zowie" class="megamenu-item"><span>ZOWIE</span> <i class="fas fa-plus"></i></a>
                             </div>
                         </div>
                     </li>
@@ -76,13 +86,13 @@
             </nav>
 
             <div class="search-bar">
-                <input type="text" placeholder="¿Qué buscas?">
-                <button type="button"><i class="fas fa-search"></i></button>
+                <input type="text" id="header-search-input" placeholder="¿Qué buscas?" autocomplete="off">
+                <button type="button" id="header-search-btn" aria-label="Buscar"><i class="fas fa-search"></i></button>
             </div>
 
             <div class="user-actions">
                 <div class="auth-buttons">
-                    <a href="../auth/auth.html" class="btn-signup">Sing Up</a>
+                    <a href="../auth/auth.html#register" class="btn-signup">Sing Up</a>
                     <a href="../auth/auth.html" class="btn-login">Login</a>
                 </div>
                 <a href="../carrito/carrito.html" class="cart-icon">
@@ -105,23 +115,49 @@
         <div class="catalog-container">
             <!-- Sidebar de Filtros -->
             <aside class="filters-sidebar glass">
-                <div class="filter-group">
+                <div class="sidebar-mobile-header">
+                    <h4>Filtros de Búsqueda</h4>
+                    <button id="close-filters-btn" class="close-sidebar-btn"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="filter-group filter-group-scrollable">
+
                     <h4>Categorías</h4>
                     <ul>
-                        <li><label><input type="checkbox" name="cat" value="mouse"> Mouses</label></li>
-                        <li><label><input type="checkbox" name="cat" value="teclado"> Teclados</label></li>
+                        <li><label><input type="checkbox" name="cat" value="audio"> Audio</label></li>
+                        <li><label><input type="checkbox" name="cat" value="alfombrillas"> Alfombrillas</label></li>
+                        <li><label><input type="checkbox" name="cat" value="fuentes"> Fuentes de alimentación</label></li>
+                        <li><label><input type="checkbox" name="cat" value="gabinetes"> Gabinetes</label></li>
+                        <li><label><input type="checkbox" name="cat" value="mandos"> Mandos</label></li>
                         <li><label><input type="checkbox" name="cat" value="monitor"> Monitores</label></li>
-                        <li><label><input type="checkbox" name="cat" value="audio"> Audio / IEMs</label></li>
+                        <li><label><input type="checkbox" name="cat" value="mouse"> Ratones</label></li>
+                        <li><label><input type="checkbox" name="cat" value="refrigeracion"> Refrigeración</label></li>
+                        <li><label><input type="checkbox" name="cat" value="streaming"> Streaming</label></li>
+                        <li><label><input type="checkbox" name="cat" value="teclado"> Teclados</label></li>
                     </ul>
                 </div>
 
-                <div class="filter-group">
+                <div class="filter-group filter-group-scrollable">
                     <h4>Marcas</h4>
                     <ul>
-                        <li><label><input type="checkbox" name="brand" value="ajazz"> AJAZZ</label></li>
+                        <li><label><input type="checkbox" name="brand" value="aful"> Aful</label></li>
+                        <li><label><input type="checkbox" name="brand" value="ajazz"> Ajazz</label></li>
+                        <li><label><input type="checkbox" name="brand" value="asus"> Asus</label></li>
                         <li><label><input type="checkbox" name="brand" value="bloody"> Bloody</label></li>
-                        <li><label><input type="checkbox" name="brand" value="razer"> Razer</label></li>
+                        <li><label><input type="checkbox" name="brand" value="cooler-master"> Cooler Master</label></li>
+                        <li><label><input type="checkbox" name="brand" value="deepcool"> DeepCool</label></li>
+                        <li><label><input type="checkbox" name="brand" value="elgato"> Elgato</label></li>
+                        <li><label><input type="checkbox" name="brand" value="glorious"> Glorious</label></li>
+                        <li><label><input type="checkbox" name="brand" value="hyperx"> HyperX</label></li>
+                        <li><label><input type="checkbox" name="brand" value="keychron"> Keychron</label></li>
+                        <li><label><input type="checkbox" name="brand" value="kz"> KZ</label></li>
+                        <li><label><input type="checkbox" name="brand" value="lg"> LG</label></li>
                         <li><label><input type="checkbox" name="brand" value="logitech"> Logitech</label></li>
+                        <li><label><input type="checkbox" name="brand" value="microsoft"> Microsoft</label></li>
+                        <li><label><input type="checkbox" name="brand" value="razer"> Razer</label></li>
+                        <li><label><input type="checkbox" name="brand" value="samsung"> Samsung</label></li>
+                        <li><label><input type="checkbox" name="brand" value="seasonic"> Seasonic</label></li>
+                        <li><label><input type="checkbox" name="brand" value="vgn"> VGN</label></li>
+                        <li><label><input type="checkbox" name="brand" value="zowie"> Zowie</label></li>
                     </ul>
                 </div>
 
@@ -141,38 +177,26 @@
 
                 <div class="filter-group">
                     <h4>Tallas / Formato</h4>
-                    <div class="size-grid">
-                        <!-- Teclados -->
-                        <button class="size-btn">60%</button>
-                        <button class="size-btn">75%</button>
-                        <button class="size-btn">TKL</button>
-                        <button class="size-btn">Full</button>
-                        <!-- Audífonos -->
-                        <button class="size-btn">IEMs</button>
-                        <button class="size-btn">Over-ear</button>
-                        <!-- Monitores -->
-                        <button class="size-btn">24"</button>
-                        <button class="size-btn">27"</button>
-                        <button class="size-btn">32"</button>
-                        <!-- Mouses -->
-                        <button class="size-btn">Mini</button>
-                        <button class="size-btn">Ligero</button>
-                        <button class="size-btn">Ergo</button>
+                    <div class="size-grid" role="group" aria-label="Formato o talla">
+                        <button type="button" class="size-btn" data-fmt="24">24"</button>
+                        <button type="button" class="size-btn" data-fmt="27">27"</button>
+                        <button type="button" class="size-btn" data-fmt="32">32"</button>
                     </div>
                 </div>
 
                 <div class="filter-group">
                     <h4>Color</h4>
-                    <div class="color-swatches">
-                        <div class="swatch color-cian" title="Cian"></div>
-                        <div class="swatch color-purple" title="Morado"></div>
-                        <div class="swatch color-green" title="Verde"></div>
-                        <div class="swatch color-pink" title="Rosa"></div>
-                        <div class="swatch color-red" title="Rojo"></div>
-                        <div class="swatch color-black" title="Negro"></div>
-                        <div class="swatch color-white" title="Blanco"></div>
+                    <div class="color-swatches" role="group" aria-label="Color">
+                        <button type="button" class="swatch color-purple" data-color="morado" title="Morado" aria-pressed="false"></button>
+                        <button type="button" class="swatch color-pink" data-color="rosa" title="Rosa" aria-pressed="false"></button>
+                        <button type="button" class="swatch color-blue" data-color="azul" title="Azul" aria-pressed="false"></button>
+                        <button type="button" class="swatch color-green" data-color="verde" title="Verde" aria-pressed="false"></button>
+                        <button type="button" class="swatch color-red" data-color="rojo" title="Rojo" aria-pressed="false"></button>
+                        <button type="button" class="swatch color-black" data-color="negro" title="Negro" aria-pressed="false"></button>
+                        <button type="button" class="swatch color-white" data-color="blanco" title="Blanco" aria-pressed="false"></button>
                     </div>
                 </div>
+
 
                 <button class="btn-apply"><i class="fas fa-filter"></i> Aplicar Filtros</button>
             </aside>
@@ -180,79 +204,31 @@
             <!-- Grid de Productos -->
             <section class="products-feed">
                 <!-- Barra de Ordenamiento -->
+                <p id="catalog-status" class="catalog-api-status" aria-live="polite"></p>
                 <div class="feed-header">
-                    <p><span id="product-count">4</span> productos encontrados</p>
-                    <div class="sort-options">
-                        <span>Ordenar por:</span>
-                        <select id="sortBy">
-                            <option value="relevance">Relevancia</option>
-                            <option value="price-low">Precio más bajo</option>
-                            <option value="price-high">Precio más alto</option>
-                        </select>
+                    <div class="feed-header-top">
+                        <button id="filter-toggle-btn" class="filter-mobile-btn">
+                            <i class="fas fa-sliders-h"></i>
+                        </button>
+                        <div class="sort-options">
+                            <span>Ordenar por:</span>
+                            <select id="sortBy">
+                                <option value="relevance">Relevancia</option>
+                                <option value="price-low">Precio más bajo</option>
+                                <option value="price-high">Precio más alto</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="feed-header-bottom">
+                        <h3>Catálogo de productos</h3>
+                        <p>Mostrando <span id="product-count">0</span> productos encontrados</p>
                     </div>
                 </div>
 
-                <!-- Rejilla Real de Productos -->
-                <div class="products-grid">
-                    <div class="product-card" data-category="mouse">
-                        <div class="product-img-container">
-                            <div class="product-overlay">
-                                <a href="detalle-producto.html?id=a60" class="btn-view-detail"><i class="fas fa-eye"></i></a>
-                            </div>
-                            <img src="../assets/img/bloddy a60.png" alt="Bloody A60">
-                        </div>
-                        <div class="product-info">
-                            <span class="brand">Bloody</span>
-                            <h4>Bloody A60</h4>
-                            <p class="price">$188.000</p>
-                            <button class="btn-add">Añadir Compra</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="teclado">
-                        <div class="product-img-container">
-                            <div class="product-overlay">
-                                <a href="detalle-producto.html?id=ak820" class="btn-view-detail"><i class="fas fa-eye"></i></a>
-                            </div>
-                            <img src="../assets/img/AJAZZ AK820.png" alt="AJAZZ AK820 MAX">
-                        </div>
-                        <div class="product-info">
-                            <span class="brand">Ajazz</span>
-                            <h4>AK820 MAX</h4>
-                            <p class="price">$79.000</p>
-                            <button class="btn-add">Añadir Compra</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="monitor">
-                        <div class="product-img-container">
-                            <div class="product-overlay">
-                                <a href="detalle-producto.html?id=strix" class="btn-view-detail"><i class="fas fa-eye"></i></a>
-                            </div>
-                            <img src="../assets/img/Asus Strix OLED.png" alt="Strix OLED">
-                        </div>
-                        <div class="product-info">
-                            <span class="brand">Asus</span>
-                            <h4>Strix OLED</h4>
-                            <p class="price">$1.300.000</p>
-                            <button class="btn-add">Añadir Compra</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="audio">
-                        <div class="product-img-container">
-                            <div class="product-overlay">
-                                <a href="detalle-producto.html?id=performer" class="btn-view-detail"><i class="fas fa-eye"></i></a>
-                            </div>
-                            <img src="../assets/img/Aful Performe 5+2.png" alt="Performer 5+2">
-                        </div>
-                        <div class="product-info">
-                            <span class="brand">Aful</span>
-                            <h4>Performer 5+2</h4>
-                            <p class="price">$900.000</p>
-                            <button class="btn-add">Añadir Compra</button>
-                        </div>
-                    </div>
+                <!-- Productos cargados desde la API (ver filtros.js) -->
+                <div class="products-grid"></div>
+                <div class="load-more-container">
+                    <button id="btn-load-more" class="btn-load-more">Mostrar más</button>
                 </div>
             </section>
         </div>
@@ -285,9 +261,9 @@
                 <p>Dirección: Calle 12b #32-62</p>
                 <p>Teléfono: +57 322 8129970</p>
                 <div class="social-links">
-                    <a href="#"><img src="../assets/img/facebook.png" alt="FB"></a>
-                    <a href="#"><img src="../assets/img/ig.png" alt="IG"></a>
-                    <a href="#"><img src="../assets/img/tikok.png" alt="TK"></a>
+                    <a href="https://www.facebook.com" target="_blank" class="fb-link"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" class="ig-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com" target="_blank" class="tk-link"><i class="fa-brands fa-tiktok"></i></a>
                 </div>
             </div>
         </div>
@@ -297,8 +273,11 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="../assets/js/api-config.js"></script>
+    <script src="../assets/js/winkey-api.js"></script>
     <script src="../assets/js/main.js"></script>
     <script src="filtros.js"></script>
+    <div id="filter-overlay" class="mobile-overlay"></div>
 </body>
 
 </html>

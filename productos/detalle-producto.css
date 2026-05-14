@@ -512,6 +512,7 @@ header {
 /* Tabs */
 .tabs-header {
     display: flex;
+    justify-content: center;
     gap: 30px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     margin-bottom: 30px;
@@ -645,6 +646,25 @@ header {
 .accordion-item.active .accordion-content {
     padding: 20px 30px;
     max-height: 300px;
+}
+
+/* Textos largos (ficha técnica): más alto y scroll interno */
+.accordion-item.active .accordion-content.accordion-rich {
+    max-height: min(75vh, 900px);
+    overflow-y: auto;
+}
+
+.accordion-rich .accordion-text-body {
+    margin: 0;
+    color: var(--text-gray, #b8b8b8);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.accordion-placeholder {
+    margin: 0;
+    color: var(--text-gray, #888);
+    font-style: italic;
 }
 
 .accordion-item.active .accordion-header i {
@@ -867,7 +887,8 @@ header {
 
 #review-form input:focus, 
 #review-form textarea:focus {
-    box-shadow: 0 0 15px var(--cian-glow);
+    box-shadow: 0 0 20px var(--cian);
+    border-color: white;
 }
 
 #review-form textarea {
@@ -876,23 +897,26 @@ header {
 }
 
 .upload-square {
-    width: 70px; /* Reducido */
-    height: 70px; /* Reducido */
+    width: 80px;
+    height: 80px;
     border: 2px solid var(--cian);
-    border-radius: 12px;
+    border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem; /* Reducido */
+    font-size: 2rem;
     color: var(--cian);
     cursor: pointer;
-    margin: 0 auto;
-    background: #000;
-    transition: all 0.3s;
+    margin: 10px auto;
+    background: rgba(0, 0, 0, 0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px dashed var(--cian);
 }
 
 .upload-square:hover {
-    box-shadow: 0 0 15px var(--cian-glow);
+    background: rgba(0, 238, 255, 0.1);
+    box-shadow: 0 0 20px var(--cian);
+    transform: scale(1.05);
 }
 
 .upload-square i {
@@ -910,39 +934,27 @@ header {
     margin-top: 15px; /* Reducido */
 }
 
-.btn-cancel {
-    background: transparent;
-    border: 2px solid var(--morado);
+.btn-submit-review {
+    width: 100%;
+    background: linear-gradient(90deg, var(--morado), var(--cian));
     color: white;
-    padding: 10px 25px;
-    border-radius: 10px;
-    font-weight: bold;
+    border: none;
+    padding: 14px;
+    border-radius: 15px;
+    font-weight: 800;
+    font-size: 1rem;
     cursor: pointer;
-    transition: all 0.3s;
-    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 15px rgba(0, 238, 255, 0.2);
+    margin-top: 10px;
 }
 
-.btn-cancel:hover {
-    background: var(--morado);
-    box-shadow: 0 0 15px var(--morado-glow);
-}
-
-.btn-submit {
-    background: transparent;
-    border: 2px solid var(--cian);
-    color: white;
-    padding: 10px 25px;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s;
-    font-size: 1.1rem;
-}
-
-.btn-submit:hover {
-    background: var(--cian);
-    color: black;
-    box-shadow: 0 0 15px var(--cian-glow);
+.btn-submit-review:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 5px 25px rgba(0, 238, 255, 0.5);
+    filter: brightness(1.1);
 }
 
 /* --- Footer --- */
@@ -1141,4 +1153,386 @@ footer {
     .rating-bars { border-right: none; padding-right: 0; }
     .product-actions { grid-template-columns: 1fr; }
     .product-options { flex-direction: column; gap: 20px; }
+}
+/* --- Feedback UI (API) --- */
+.empty-msg {
+    text-align: center;
+    color: var(--text-gray);
+    padding: 30px;
+    font-style: italic;
+}
+
+.ask-question-box {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ask-question-box textarea {
+    width: 100%;
+    height: 100px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    color: white;
+    resize: none;
+    outline: none;
+}
+
+.ask-question-box textarea:focus {
+    border-color: var(--cian);
+}
+
+.question-card {
+    padding: 20px 25px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+.question-header .user-name {
+    color: var(--cian);
+    font-weight: bold;
+}
+
+.question-header .date {
+    color: var(--text-gray);
+}
+
+.question-text {
+    font-size: 1rem;
+    color: white;
+}
+
+.answer-text {
+    margin-left: 20px;
+    padding-left: 15px;
+    border-left: 2px solid var(--morado);
+    color: var(--text-gray);
+    font-size: 0.95rem;
+}
+
+.answer-text.pending {
+    font-style: italic;
+    opacity: 0.6;
+}
+
+/* Ajustes Responsive para Feedback */
+@media (max-width: 767px) {
+    .review-card {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .review-user-info {
+        flex-direction: row;
+        min-width: auto;
+        justify-content: flex-start;
+        width: 100%;
+    }
+    
+    .user-meta {
+        text-align: left;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .rating-bars {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 30px;
+    }
+}
+
+/* --- Community Answers --- */
+.question-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.btn-reply-toggle {
+    background: none;
+    border: 1px solid rgba(0, 238, 255, 0.3);
+    color: var(--cian);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-reply-toggle:hover {
+    background: rgba(0, 238, 255, 0.1);
+    border-color: var(--cian);
+}
+
+.reply-form {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 10px 0;
+    display: none; /* Se controla por JS */
+    flex-direction: column;
+    gap: 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.reply-form textarea {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    font-size: 0.9rem;
+    min-height: 60px;
+    outline: none;
+}
+
+.btn-send-reply {
+    align-self: flex-end;
+    background: var(--morado);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.answers-list {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.answer-item {
+    background: rgba(0, 238, 255, 0.02);
+    padding: 12px 15px;
+    border-radius: 12px;
+}
+
+.answer-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin-bottom: 5px;
+}
+
+.answer-user {
+    color: #c084fc;
+    font-weight: bold;
+}
+
+.answer-date {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.no-answers {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.3);
+    font-style: italic;
+}
+
+/* Checkbox de Anonimato */
+.checkbox-group {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    margin: 20px 0 !important;
+    transition: all 0.3s ease;
+}
+
+.checkbox-group:hover {
+    background: rgba(0, 238, 255, 0.08);
+    border-color: var(--cian);
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--cian);
+}
+
+.checkbox-group label {
+    font-size: 0.85rem !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    cursor: pointer;
+    margin: 0 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    font-weight: 700 !important;
+}
+
+/* --- Estadísticas de Reseñas --- */
+.product-reviews-section {
+    margin-top: 60px;
+    padding: 0 5%;
+}
+
+.reviews-stats-container {
+    padding: 40px;
+    border-radius: 30px;
+}
+
+.stats-header {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.stats-header h3 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.average-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.avg-number {
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff, var(--cian));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stars-static {
+    color: #FFD700;
+    font-size: 1.2rem;
+    display: flex;
+    gap: 5px;
+}
+
+.total-reviews {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.rating-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.bar-row span:first-child {
+    min-width: 40px;
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--morado), var(--cian));
+    border-radius: 10px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.write-review-col {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.write-review-col .btn-outline {
+    width: 100%;
+    max-width: 200px;
+    padding: 15px 25px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Responsive para estadísticas */
+@media (max-width: 992px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .average-col {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .rating-bars {
+        max-width: 500px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+/* Desktop Fixes */
+@media (min-width: 1024px) {
+    .related-products .products-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
 }

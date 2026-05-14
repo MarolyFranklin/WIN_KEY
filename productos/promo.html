@@ -83,8 +83,10 @@
         /* Ocultar filtros para esta vista simplificada */
         .catalog-container {
             grid-template-columns: 1fr !important;
-            max-width: 1200px;
-            margin: 0 auto;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0;
+            padding: 0 1%;
         }
 
         .filters-sidebar {
@@ -96,10 +98,89 @@
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 30px;
         }
+
+        /* Escritorio (PC) */
+        @media (min-width: 1024px) {
+            #promo-grid {
+                grid-template-columns: repeat(4, 1fr) !important;
+                width: 98%;
+                max-width: 1800px;
+                margin: 0 auto;
+                gap: 25px !important;
+            }
+        }
+
+        /* Tablets */
+        @media (max-width: 992px) {
+            #promo-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 20px !important;
+                padding: 0 60px !important; /* Aumentado para reducir el ancho de los bloques */
+                max-width: 850px;
+                margin: 0 auto;
+            }
+
+            .product-card {
+                padding: 15px !important; /* Reducido para acortar el largo */
+            }
+
+            .product-card h4 {
+                font-size: 1rem !important;
+                margin-bottom: 5px !important;
+            }
+
+            .product-img-container {
+                margin-bottom: 10px !important;
+            }
+
+            .price-container {
+                margin-bottom: 5px !important;
+            }
+        }
+
+        /* Móviles */
+        @media (max-width: 480px) {
+            .promo-hero h2 {
+                font-size: 2.2rem !important;
+            }
+            
+            #promo-grid {
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+                padding: 0 30px !important; /* Aumentado para reducir el ancho del bloque */
+            }
+
+            .product-card {
+                padding: 20px !important;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+
+            .product-card h4 {
+                font-size: 1.1rem !important;
+                height: auto;
+            }
+
+            .price {
+                font-size: 1.2rem !important;
+            }
+
+            .discount-badge {
+                padding: 6px 12px !important;
+                font-size: 0.8rem !important;
+            }
+        }
     </style>
+    <link rel="icon" href="../assets/img/logo.png" type="image/png">
 </head>
 
 <body>
+    <!-- Preloader Apple Style -->
+    <div id="winkey-preloader">
+        <img src="../assets/img/logo.png" alt="WinKey Logo" class="loader-logo">
+        <div class="loader-spinner"></div>
+    </div>
+
 
     <!-- Header / Nav (Global) -->
     <header id="main-header">
@@ -118,20 +199,16 @@
                         <a href="#">Categorías <i class="fas fa-chevron-down"></i></a>
                         <div class="megamenu glass">
                             <div class="megamenu-grid">
-                                <a href="catalogo.html?cat=mobiliario" class="megamenu-item"><span>MOBILIARIO</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=organizadores" class="megamenu-item"><span>ORGANIZADORES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=mouse" class="megamenu-item"><span>RATONES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=streaming" class="megamenu-item"><span>STREAMING</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=mandos" class="megamenu-item"><span>MANDOS</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=fuentes" class="megamenu-item"><span>FUENTES DE ALIMENTACIÓN</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=monitor" class="megamenu-item"><span>MONITORES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=cockpits" class="megamenu-item"><span>COCKPITS</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=teclado" class="megamenu-item"><span>TECLADOS</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=audio" class="megamenu-item"><span>AUDIO</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=alfombrillas" class="megamenu-item"><span>ALFOMBRILLAS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=fuentes" class="megamenu-item"><span>FUENTES DE ALIMENTACIÓN</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=gabinetes" class="megamenu-item"><span>GABINETES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=mandos" class="megamenu-item"><span>MANDOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=monitor" class="megamenu-item"><span>MONITORES</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=mouse" class="megamenu-item"><span>RATONES</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?cat=refrigeracion" class="megamenu-item"><span>REFRIGERACIÓN</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?cat=combos" class="megamenu-item"><span>COMBOS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=streaming" class="megamenu-item"><span>STREAMING</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?cat=teclado" class="megamenu-item"><span>TECLADOS</span> <i class="fas fa-plus"></i></a>
                             </div>
                         </div>
                     </li>
@@ -139,18 +216,25 @@
                         <a href="#">Marcas <i class="fas fa-chevron-down"></i></a>
                         <div class="megamenu">
                             <div class="megamenu-grid">
-                                <a href="catalogo.html?brand=razer" class="megamenu-item"><span>RAZER</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=redragon" class="megamenu-item"><span>REDRAGON</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=logitech" class="megamenu-item"><span>LOGITECH</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=asus" class="megamenu-item"><span>ASUS</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=kz" class="megamenu-item"><span>KZ</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?brand=aful" class="megamenu-item"><span>AFUL</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=hifigo" class="megamenu-item"><span>HIFIGO</span> <i class="fas fa-plus"></i></a>
                                 <a href="catalogo.html?brand=ajazz" class="megamenu-item"><span>AJAZZ</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=attack-shark" class="megamenu-item"><span>ATTACK SHARK</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=steelseries" class="megamenu-item"><span>STEELSERIES</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=corsair" class="megamenu-item"><span>CORSAIR</span> <i class="fas fa-plus"></i></a>
-                                <a href="catalogo.html?brand=vgn" class="megamenu-item"><span>VGN / VXE</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=asus" class="megamenu-item"><span>ASUS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=bloody" class="megamenu-item"><span>BLOODY</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=cooler-master" class="megamenu-item"><span>COOLER MASTER</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=deepcool" class="megamenu-item"><span>DEEPCOOL</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=elgato" class="megamenu-item"><span>ELGATO</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=glorious" class="megamenu-item"><span>GLORIOUS</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=hyperx" class="megamenu-item"><span>HYPERX</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=keychron" class="megamenu-item"><span>KEYCHRON</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=kz" class="megamenu-item"><span>KZ</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=lg" class="megamenu-item"><span>LG</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=logitech" class="megamenu-item"><span>LOGITECH</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=microsoft" class="megamenu-item"><span>MICROSOFT</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=razer" class="megamenu-item"><span>RAZER</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=samsung" class="megamenu-item"><span>SAMSUNG</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=seasonic" class="megamenu-item"><span>SEASONIC</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=vgn" class="megamenu-item"><span>VGN</span> <i class="fas fa-plus"></i></a>
+                                <a href="catalogo.html?brand=zowie" class="megamenu-item"><span>ZOWIE</span> <i class="fas fa-plus"></i></a>
                             </div>
                         </div>
                     </li>
@@ -165,7 +249,7 @@
 
             <div class="user-actions">
                 <div class="auth-buttons">
-                    <a href="../auth/auth.html" class="btn-signup">Sing Up</a>
+                    <a href="../auth/auth.html#register" class="btn-signup">Sing Up</a>
                     <a href="../auth/auth.html" class="btn-login">Login</a>
                 </div>
                 <a href="../carrito/carrito.html" class="cart-icon">
@@ -197,6 +281,8 @@
                 <div id="promo-grid">
                     <!-- Los productos se inyectarán vía promo.js -->
                 </div>
+
+                
             </section>
         </div>
     </main>
@@ -221,9 +307,9 @@
                 <h4 class="footer-title">Contactanos</h4>
                 <p>Email: Derek_quevedosa@fet.edu.co</p>
                 <div class="social-links">
-                    <a href="#"><img src="../assets/img/facebook.png" alt="FB"></a>
-                    <a href="#"><img src="../assets/img/ig.png" alt="IG"></a>
-                    <a href="#"><img src="../assets/img/tikok.png" alt="TK"></a>
+                    <a href="https://www.facebook.com" target="_blank" class="fb-link"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" class="ig-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com" target="_blank" class="tk-link"><i class="fa-brands fa-tiktok"></i></a>
                 </div>
             </div>
         </div>
@@ -233,6 +319,8 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="../assets/js/api-config.js"></script>
+    <script src="../assets/js/winkey-api.js"></script>
     <script src="../assets/js/main.js"></script>
     <script src="../assets/js/productsData.js"></script>
     <script src="promo.js"></script>
